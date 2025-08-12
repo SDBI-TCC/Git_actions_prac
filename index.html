@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Git + GitHub Workshop</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="A tiny Git + GitHub workshop page hosted on GitHub Pages." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f172a;
+      --card:#121a2b;
+      --text:#e5e7eb;
+      --muted:#9aa4b2;
+      --accent:#60a5fa;
+      --accent-2:#34d399;
+      --ring: rgba(96,165,250,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #1f2a44 10%, transparent 60%),
+        radial-gradient(1000px 500px at 110% 10%, #153055 10%, transparent 60%),
+        linear-gradient(180deg, var(--bg), #0a0f1d 60%, #09101c);
+    }
+    .wrap{
+      max-width:960px;
+      margin:0 auto;
+      padding:40px 20px 80px;
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .badge{
+      font-size:12px; color:var(--accent-2); background:rgba(52,211,153,.12);
+      border:1px solid rgba(52,211,153,.35); padding:6px 10px; border-radius:999px;
+    }
+    h1{font-size:clamp(28px,3.4vw,40px); margin:.4rem 0 0}
+    p.lead{color:var(--muted); margin:.6rem 0 1.2rem; max-width:60ch}
+    .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      border:1px solid rgba(148,163,184,.15);
+      border-radius:16px; padding:18px 16px; color:var(--muted);
+    }
+    .grid{
+      display:grid; gap:16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(148,163,184,.16);
+      border-radius:18px; padding:18px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.25);
+    }
+    .card h3{margin:.2rem 0 .6rem; font-size:18px}
+    code, pre{
+      background:#0a1324; border:1px solid rgba(148,163,184,.18);
+      border-radius:10px; padding:.2rem .4rem; color:#e8eefc
+    }
+    pre{padding:12px; overflow:auto}
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .input{
+      flex:1 1 260px; min-width:240px;
+      background:var(--panel); color:var(--text);
+      border:1px solid rgba(148,163,184,.25);
+      border-radius:12px; padding:12px 14px; outline:none;
+      transition:border .15s, box-shadow .15s;
+    }
+    .input:focus{border-color:var(--accent); box-shadow:0 0 0 4px var(--ring)}
+    .btn{
+      background:linear-gradient(180deg, #3b82f6, #2563eb);
+      color:white; border:none; border-radius:12px; padding:12px 16px;
+      cursor:pointer; font-weight:600; transition: transform .05s ease, filter .2s ease;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn.secondary{
+      background:linear-gradient(180deg, #16a34a, #15803d);
+    }
+    .tiny{font-size:12px; color:var(--muted)}
+    footer{margin-top:32px; color:var(--muted)}
+    .pill{display:inline-block; padding:4px 8px; border-radius:999px; border:1px solid rgba(148,163,184,.24); color:var(--muted); margin-right:8px}
+    .ok{color:#22c55e}
+    .warn{color:#f59e0b}
+    .err{color:#ef4444}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="badge">Git + GitHub • Demo</span>
+        <h1>Welcome to the Workshop Page</h1>
+        <p class="lead">This site is a single <code>index.html</code> hosted with GitHub Pages. Use it to prove “Git pushes → web updates” in real time.</p>
+      </div>
+    </header>
+
+    <div class="card" id="greeter">
+      <h3>Greeter</h3>
+      <p class="tiny">Tip: append <code>?name=YourName</code> to the URL or use the input.</p>
+      <div class="row" style="margin-top:8px">
+        <input id="name" class="input" placeholder="Type your name…" />
+        <button class="btn" id="sayHi">Greet</button>
+        <button class="btn secondary" id="remember">Remember</button>
+      </div>
+      <p id="hello" style="margin:.8rem 0 0; font-size:18px;"></p>
+    </div>
+
+    <div style="height:14px"></div>
+
+    <div class="grid">
+      <section class="card">
+        <h3>How this works</h3>
+        <p>Push this file to the repo’s default branch. GitHub Pages serves it via its CDN.</p>
+        <ul>
+          <li><span class="pill">git add</span> <span class="pill">git commit</span> <span class="pill">git push</span> → page updates</li>
+          <li>Good for showing the workflow loop without any backend</li>
+          <li>Everything here is plain HTML, CSS, and a pinch of JS</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h3>Quick Commands</h3>
+        <pre><code># add this file
+git add index.html
+git commit -m "feat: add GitHub Pages demo"
+git push origin main</code></pre>
+        <p class="tiny">Then turn on Pages in repo <em>Settings → Pages</em>.</p>
+      </section>
+
+      <section class="card">
+        <h3>Status checklist</h3>
+        <ul>
+          <li>Pages enabled: <span id="pagesStatus" class="pill warn">pending</span></li>
+          <li>Branch deployed: <span id="branch" class="pill">main / root</span></li>
+          <li>Last loaded: <span id="loadedAt" class="pill"></span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <strong>Enabling GitHub Pages (once):</strong>
+      <ol>
+        <li>Go to <em>Repo → Settings → Pages</em>.</li>
+        <li>Under <em>Build and deployment</em>, set <strong>Source: Deploy from a branch</strong>.</li>
+        <li>Choose <strong>Branch: main</strong> and <strong>Folder: / (root)</strong>. Save.</li>
+        <li>Wait 30–90 seconds. Your site will publish at:
+          <br><code>https://&lt;user-or-org&gt;.github.io/&lt;repo&gt;/</code>
+        </li>
+      </ol>
+      <span class="tiny">Custom domain? Add a <code>CNAME</code> file and set DNS later.</span>
+    </div>
+
+    <footer>
+      <p class="tiny">Pro tip: Commit something tiny (a word change) and refresh the page to show live deployment.</p>
+    </footer>
+  </div>
+
+<script>
+(function(){
+  const qs = new URLSearchParams(window.location.search);
+  const $ = (id)=>document.getElementById(id);
+
+  // Greeter logic
+  const stored = localStorage.getItem("ghp_name") || "";
+  const param = (qs.get("name") || "").trim();
+  const input = $("name");
+  const out = $("hello");
+  input.value = param || stored;
+
+  function greet() {
+    const name = (input.value || "").trim();
+    out.textContent = name ? `Hello, ${name}! 🚀` : "Tell me your name and I’ll say hi.";
+  }
+
+  $("sayHi").addEventListener("click", greet);
+  $("remember").addEventListener("click", ()=>{
+    localStorage.setItem("ghp_name", (input.value||"").trim());
+    greet();
+  });
+
+  // Initial render
+  greet();
+
+  // Cosmetic status
+  const loadedAt = new Date().toLocaleString();
+  $("loadedAt").textContent = loadedAt;
+
+  // Pages status is not detectable from static JS; nudge with text
+  const pages = $("pagesStatus");
+  pages.textContent = "configure in Settings → Pages";
+})();
+</script>
+</body>
+</html>
